@@ -1,0 +1,67 @@
+{
+  "name": "pjsip-development-assistant",
+  "displayName": "PJSIP Development Assistant",
+  "description": "A Visual Studio Code extension to assist PJSIP developers with code snippets, documentation lookup, autocompletion, build guidance, debugging, and error troubleshooting.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.103.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "pjsip-development-assistant.helloWorld",
+        "title": "Hello World"
+      },
+      {
+        "command": "pjsip-development-assistant.openDocumentation",
+        "title": "Open PJSIP Documentation"
+      },
+      {
+        "command": "pjsip-development-assistant.buildSystemGuidance",
+        "title": "Show PJSIP Build System Guidance"
+      },
+      {
+        "command": "pjsip-development-assistant.debugLoggingGuidance",
+        "title": "Show PJSIP Debugging/Logging Guidance"
+      },
+      {
+        "command": "pjsip-development-assistant.errorTroubleshooting",
+        "title": "Show PJSIP Error Troubleshooting"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "cpp",
+        "path": "./snippets/pjsip.code-snippets.json"
+      },
+      {
+        "language": "c",
+        "path": "./snippets/pjsip.code-snippets.json"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.103.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@typescript-eslint/eslint-plugin": "^8.39.0",
+    "@typescript-eslint/parser": "^8.39.0",
+    "eslint": "^9.32.0",
+    "typescript": "^5.9.2",
+    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}

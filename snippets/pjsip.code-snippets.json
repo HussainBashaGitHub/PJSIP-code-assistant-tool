@@ -1,0 +1,41 @@
+{
+  "PJSIP Initialization": {
+    "prefix": "pjsip-init",
+    "body": [
+      "pjsip_endpoint *endpoint;",
+      "pjsip_cfg_t cfg;",
+      "pjsip_cfg_default(&cfg);",
+      "pjsip_endpoint_create(&cfg, &endpoint);"
+    ],
+    "description": "Initialize PJSIP endpoint."
+  },
+  "PJSIP Registration": {
+    "prefix": "pjsip-register",
+    "body": [
+      "pjsip_regc *regc;",
+      "pjsip_regc_create(endpoint, &regc);",
+      "// Set up registration parameters...",
+      "pjsip_regc_register(regc, ...);"
+    ],
+    "description": "Register with SIP server using PJSIP."
+  },
+  "PJSIP Make Call": {
+    "prefix": "pjsip-call",
+    "body": [
+      "pjsip_inv_session *inv;",
+      "pjsip_inv_create_uac(endpoint, ... , &inv);",
+      "pjsip_inv_send_msg(inv, ...);"
+    ],
+    "description": "Make a SIP call using PJSIP."
+  },
+  "PJSIP Handle Event": {
+    "prefix": "pjsip-event",
+    "body": [
+      "static pj_bool_t on_rx_request(pjsip_rx_data *rdata) {",
+      "    // Handle incoming SIP request",
+      "    return PJ_TRUE;",
+      "}"
+    ],
+    "description": "Handle PJSIP events (example for incoming request)."
+  }
+}
